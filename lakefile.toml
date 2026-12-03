@@ -1,8 +1,9 @@
 name = "MathlibCatalogue"
 defaultTargets = ["MathlibCatalogue"]
 
-# Mathlib at the release tag the published Mathlib dataset is extracted from (Mathlib Explorer's
-# mathlib-dataset-<commit12>): merging this catalogue's dataset into it checks that the two agree.
+# Mathlib at the release tag the published Mathlib dataset is extracted from (the releases
+# mathlib-dataset-<commit12> of LeanTrustBuilders/mathlib-datasets): merging this catalogue's dataset
+# into it checks that the two agree.
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
