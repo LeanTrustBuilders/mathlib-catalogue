@@ -24,8 +24,9 @@ are restated here, each proved by the Mathlib lemma it restates. Domains need no
 ## Carrying reviews across a rewriting
 
 When Mathlib rewrites a definition, every review of something resting on it reads as stale. A
-characterization shows that the definition did not change when it is **total**, an iff for every argument
-and with no other assumption (`x = d args ↔ P x args`), and is proved on the old Mathlib and on the new one
+characterization shows that the definition did not change when it is **total**: it says which object the
+definition is, for every argument and with no other assumption (`x = d args ↔ P x args`, `d args = e`,
+`d args ↔ P`, or `x ∈ d args ↔ P x` for a set), and is proved on the old Mathlib and on the new one
 with the same property `P`: in both, `d` is the one object with that property. The reviews above `d` are
 then carried to the new version (S3's carries), as they are by a bridge of
 [mathlib-bridges](https://github.com/LeanTrustBuilders/mathlib-bridges), and count by default.
