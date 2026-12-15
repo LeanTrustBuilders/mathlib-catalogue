@@ -1,4 +1,7 @@
 import MathlibCatalogue.MeasureTheory
 import MathlibCatalogue.Real
+import MathlibCatalogue.Order
+import MathlibCatalogue.Recursion
+import MathlibCatalogue.Algebra
 import MathlibCatalogue.Moments
 import MathlibCatalogue.Discharger

@@ -8,10 +8,11 @@ name: Dataset
 # With it, the well-definedness analysis of Mathlib's statements against the catalogue's domains
 # (trust-extract welldefined): every theorem of Mathlib.Probability and Mathlib.InformationTheory.
 # The catalogue's own tactic, mathlib_catalogue_discharger, is tried after the analyzer's default
-# dischargers.
+# dischargers. On a branch mathlib-<commit12>, the catalogue on another Mathlib (versions.yml), the
+# dataset serves to carry reviews, by the property hashes of its characterizations: no analysis.
 on:
   push:
-    branches: [main]
+    branches: [main, 'mathlib-*']
   workflow_dispatch:
 
 permissions:
@@ -35,7 +36,7 @@ jobs:
           repo: ${{ github.repository }}
           # Lean's kernel checks the catalogue's closures, proofs included.
           check: meaning
-          welldefined: true
+          welldefined: ${{ github.ref == 'refs/heads/main' }}
           welldefined-args: >-
             --module Mathlib --module MathlibCatalogue
             --theorems-in Mathlib.Probability --theorems-in Mathlib.InformationTheory
